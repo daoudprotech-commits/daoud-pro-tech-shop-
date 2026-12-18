@@ -1,0 +1,1586 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DAOUD PRO-TECH | Boutique Sécurité, Vidéosurveillance & Alarme à Sfax</title>
+  <!-- Police Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'sans-serif'] },
+          colors: {
+            brand: {
+              navy: '#061224',
+              dark: '#0B1D3A',
+              blue: '#0066FF',
+              cyan: '#00C2FF',
+              metal: '#94A3B8',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    .product-img-wrap {
+      background: radial-gradient(circle at 50% 35%, #f8fafc 0%, #e2e8f0 100%);
+      overflow: hidden;
+    }
+    .product-card:hover .product-img-wrap img,
+    .product-card:hover .product-img-wrap svg {
+      transform: scale(1.06);
+    }
+    .product-img-wrap img,
+    .product-img-wrap svg {
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #0f172a; }
+    ::-webkit-scrollbar-thumb { background: #334155; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #475569; }
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-in { animation: fadeInUp 0.22s ease-out forwards; }
+  </style>
+</head>
+<body class="bg-slate-950 text-slate-100 font-sans antialiased selection:bg-brand-blue selection:text-white">
+
+  <!-- Bandeau supérieur dynamique -->
+  <div class="bg-brand-navy border-b border-slate-800/80 text-xs py-2 px-4">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex flex-wrap items-center gap-3 text-slate-300">
+        <span><i class="fa-solid fa-location-dot text-brand-cyan mr-1"></i> <span id="top-address">Route Mahdia KM 9, Errached, Merkez Sebai, Sfax 3054</span></span>
+        <span class="hidden sm:inline text-slate-600">|</span>
+        <a id="top-phone-link" href="tel:+21621764612" class="hover:text-brand-cyan transition"><i class="fa-solid fa-phone mr-1"></i> <span id="top-phone">21 764 612</span></a>
+        <span class="hidden md:inline text-slate-600">|</span>
+        <a id="top-email-link" href="mailto:daoudprotech@gmail.com" class="hidden md:inline hover:text-brand-cyan transition"><i class="fa-solid fa-envelope mr-1"></i> <span id="top-email">daoudprotech@gmail.com</span></a>
+      </div>
+      <div class="flex items-center gap-3">
+        <span class="hidden md:inline text-emerald-400 font-medium">
+          <i class="fa-solid fa-truck-fast mr-1"></i> <span id="top-hours">Lun–Sam 8h30–19h • Sfax & Tunisie</span>
+        </span>
+        <span class="hidden lg:inline text-slate-600">|</span>
+        <span id="top-stock-value" class="hidden lg:inline text-brand-cyan font-medium">
+          <i class="fa-solid fa-boxes-stacked mr-1"></i> Stock : 16 561,124 DT HT
+        </span>
+        <span class="hidden lg:inline text-slate-600">|</span>
+        <span class="text-slate-400">MF : <span id="top-mf">1973802W/B/C/000</span></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Header principal -->
+  <header class="sticky top-0 z-40 bg-brand-navy/95 backdrop-blur-md border-b border-slate-800 shadow-xl shadow-black/30">
+    <div class="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between gap-4">
+      <!-- Logo SVG -->
+      <a href="#top" class="flex items-center gap-3 group shrink-0">
+        <svg class="w-10 h-10 shrink-0" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Logo DAOUD PRO-TECH">
+          <defs>
+            <linearGradient id="logoBlue" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#00C2FF"/>
+              <stop offset="100%" stop-color="#0052CC"/>
+            </linearGradient>
+            <linearGradient id="logoMetal" x1="16" y1="12" x2="48" y2="52" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#F8FAFC"/>
+              <stop offset="50%" stop-color="#94A3B8"/>
+              <stop offset="100%" stop-color="#475569"/>
+            </linearGradient>
+          </defs>
+          <path d="M32 6C17.64 6 6 17.64 6 32C6 44.32 14.56 54.64 26.08 57.32L28.5 52C19.2 49.84 12.2 41.72 12.2 32C12.2 21.08 21.08 12.2 32 12.2C42.92 12.2 51.8 21.08 51.8 32C51.8 41.72 44.8 49.84 35.5 52L37.92 57.32C49.44 54.64 58 44.32 58 32C58 17.64 46.36 6 32 6Z" fill="url(#logoBlue)"/>
+          <path d="M21 21L32 14.5L46 22.8V41.2L32 49.5L26 46V39.5L32 43L40.5 38V26L32 21L21 27.5V21Z" fill="url(#logoMetal)"/>
+          <path d="M21 31L26 28V43L21 40V31Z" fill="url(#logoMetal)"/>
+        </svg>
+        <div class="leading-tight">
+          <div id="brand-name-display" class="font-extrabold tracking-wide text-lg sm:text-xl text-white">
+            <span class="text-brand-cyan">DAOUD</span> PRO-TECH
+          </div>
+          <div id="brand-slogan-display" class="text-[10px] tracking-[0.2em] text-slate-400 uppercase font-semibold">Security Systems</div>
+        </div>
+      </a>
+
+      <!-- Barre de recherche desktop -->
+      <div class="hidden md:flex flex-1 max-w-md relative">
+        <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+        <input
+          id="search-input"
+          type="text"
+          placeholder="Rechercher une référence (KIS313-P, XVR, Ajax...)"
+          class="w-full bg-slate-900/90 border border-slate-700 focus:border-brand-cyan focus:ring-1 focus:ring-brand-cyan rounded-xl pl-10 pr-4 py-2 text-sm text-slate-100 placeholder-slate-400 outline-none transition"
+        />
+      </div>
+
+      <!-- Actions Header -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <!-- Bascule Prix Public TTC / Pro HT -->
+        <button
+          id="price-mode-toggle"
+          onclick="togglePriceMode()"
+          class="hidden sm:flex items-center gap-2 bg-slate-900 border border-slate-700 hover:border-brand-cyan rounded-xl px-3 py-2 text-xs font-semibold transition"
+          title="Basculer entre Prix Public TTC et Prix Installateur HT"
+        >
+          <span id="mode-ttc-label" class="text-brand-cyan">TTC</span>
+          <span class="relative inline-flex h-4 w-8 items-center rounded-full bg-brand-blue/40 border border-brand-cyan/50">
+            <span id="mode-dot" class="inline-block h-3 w-3 transform rounded-full bg-brand-cyan transition translate-x-0.5"></span>
+          </span>
+          <span id="mode-ht-label" class="text-slate-400">HT Pro</span>
+        </button>
+
+        <!-- Bouton Admin / Login -->
+        <button
+          id="admin-header-btn"
+          onclick="handleAdminButtonClick()"
+          class="flex items-center gap-1.5 bg-slate-900/80 hover:bg-slate-800 border border-slate-700/80 hover:border-amber-400/70 text-slate-300 hover:text-amber-300 rounded-xl px-3 py-2 text-xs font-medium transition"
+          title="Connexion Administrateur & Back-Office"
+        >
+          <i id="admin-header-icon" class="fa-solid fa-lock"></i>
+          <span id="admin-header-label" class="hidden sm:inline">Admin Login</span>
+        </button>
+
+        <!-- Bouton Panier -->
+        <button
+          onclick="toggleCart(true)"
+          class="relative flex items-center gap-2 bg-gradient-to-r from-brand-blue to-cyan-500 hover:from-blue-500 hover:to-cyan-400 text-white font-semibold rounded-xl px-3.5 sm:px-4 py-2 text-sm shadow-lg shadow-blue-600/30 transition"
+        >
+          <i class="fa-solid fa-cart-shopping"></i>
+          <span class="hidden sm:inline">Panier</span>
+          <span id="cart-badge" class="bg-brand-navy text-brand-cyan text-xs font-bold rounded-full min-w-[20px] h-5 px-1.5 flex items-center justify-center">0</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Barre de recherche mobile -->
+    <div class="md:hidden px-4 pb-3 flex gap-2">
+      <div class="relative flex-1">
+        <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+        <input
+          id="search-input-mobile"
+          type="text"
+          placeholder="Rechercher référence ou produit..."
+          class="w-full bg-slate-900 border border-slate-700 focus:border-brand-cyan rounded-xl pl-9 pr-3 py-2 text-sm text-slate-100 placeholder-slate-400 outline-none"
+        />
+      </div>
+      <button
+        onclick="togglePriceMode()"
+        class="bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs font-bold text-brand-cyan shrink-0"
+        id="price-mode-mobile-btn"
+      >
+        TTC
+      </button>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section id="top" class="relative overflow-hidden bg-gradient-to-br from-brand-navy via-brand-dark to-slate-950 border-b border-slate-800/80">
+    <div class="absolute inset-0 bg-[radial-gradient(circle_at_80%_20%,rgba(0,194,255,0.14),transparent_45%)]"></div>
+    <div class="absolute inset-0 bg-[radial-gradient(circle_at_15%_85%,rgba(0,102,255,0.14),transparent_45%)]"></div>
+    <div class="max-w-7xl mx-auto px-4 py-10 sm:py-14 relative z-10 flex flex-col lg:flex-row items-center justify-between gap-8">
+      <div class="max-w-2xl text-center lg:text-left">
+        <div class="inline-flex items-center gap-2 bg-brand-blue/15 border border-brand-cyan/30 text-brand-cyan rounded-full px-3.5 py-1 text-xs font-semibold mb-4">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          Catalogue réel mis à jour au 18/12/2026 • <span id="hero-city">Sfax, Tunisie</span>
+        </div>
+        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white leading-tight">
+          Sécurité électronique, <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-cyan to-blue-400">Vidéosurveillance & Alarme</span>
+        </h1>
+        <p id="hero-slogan" class="mt-4 text-slate-300 text-sm sm:text-base leading-relaxed">
+          Équipements professionnels <strong class="text-white">Hikvision, Ajax, VITA</strong> et accessoires d'installation en stock réel. Votre sécurité, notre priorité !
+        </p>
+        <div class="mt-6 flex flex-wrap justify-center lg:justify-start gap-3">
+          <a href="#catalogue" class="bg-gradient-to-r from-brand-blue to-cyan-500 hover:from-blue-500 hover:to-cyan-400 text-white font-semibold rounded-xl px-5 py-3 text-sm shadow-lg shadow-blue-600/30 transition">
+            <i class="fa-solid fa-layer-group mr-2"></i> Parcourir le catalogue
+          </a>
+          <a href="#packs" class="bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-100 font-semibold rounded-xl px-5 py-3 text-sm transition">
+            <i class="fa-solid fa-box-open text-brand-cyan mr-2"></i> Kits Prêts à Poser
+          </a>
+          <button onclick="openQuoteModal()" class="bg-slate-900/90 hover:bg-slate-800 border border-brand-cyan/40 text-brand-cyan font-semibold rounded-xl px-5 py-3 text-sm transition">
+            <i class="fa-solid fa-file-invoice mr-2"></i> Demander un devis
+          </button>
+          <a id="hero-whatsapp-link" href="https://wa.me/21621764612" target="_blank" class="bg-emerald-600/20 hover:bg-emerald-600/30 border border-emerald-500/40 text-emerald-300 font-semibold rounded-xl px-5 py-3 text-sm transition">
+            <i class="fa-brands fa-whatsapp mr-2"></i> WhatsApp direct
+          </a>
+        </div>
+      </div>
+
+      <!-- Mini tableau de bord stock -->
+      <div class="grid grid-cols-2 gap-3 w-full max-w-sm shrink-0">
+        <div class="bg-slate-900/80 border border-slate-800 rounded-2xl p-4">
+          <div class="text-slate-400 text-xs font-medium mb-1">Références visibles</div>
+          <div id="stat-refs" class="text-2xl font-extrabold text-white">0</div>
+          <div class="text-emerald-400 text-[11px] mt-1"><i class="fa-solid fa-check-circle mr-1"></i> Stock réel vérifié</div>
+        </div>
+        <div class="bg-slate-900/80 border border-slate-800 rounded-2xl p-4">
+          <div class="text-slate-400 text-xs font-medium mb-1">Marge globale</div>
+          <div id="stat-margin" class="text-2xl font-extrabold text-brand-cyan">25%</div>
+          <div class="text-slate-400 text-[11px] mt-1">TVA : <span id="stat-tva">19</span>%</div>
+        </div>
+        <div class="col-span-2 bg-slate-900/80 border border-slate-800 rounded-2xl p-4 flex items-center justify-between">
+          <div>
+            <div class="text-slate-400 text-xs font-medium">Valeur d'achat du stock</div>
+            <div id="stat-stock-ht" class="text-lg font-extrabold text-white">16 561,124 DT <span class="text-xs font-semibold text-slate-400">HT</span></div>
+            <div id="stat-stock-ttc" class="text-xs font-semibold text-brand-cyan">19 707,738 DT TTC</div>
+          </div>
+          <div class="w-11 h-11 rounded-xl bg-brand-blue/20 border border-brand-cyan/30 flex items-center justify-center text-brand-cyan text-lg">
+            <i class="fa-solid fa-shield-halved"></i>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section Kits Prêts à Poser -->
+  <section id="packs" class="max-w-7xl mx-auto px-4 py-10">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-6">
+      <div>
+        <h2 class="text-2xl font-bold text-white"><i class="fa-solid fa-cubes text-brand-cyan mr-2"></i>Kits Prêts à Poser</h2>
+        <p class="text-slate-400 text-sm mt-1">Solutions complètes pré-configurées à partir de nos entrées de stock.</p>
+      </div>
+      <span class="text-xs text-emerald-400 font-medium bg-emerald-500/10 border border-emerald-500/20 rounded-full px-3 py-1 self-start sm:self-auto">
+        Installation possible sur Sfax & région
+      </span>
+    </div>
+    <div id="packs-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6"></div>
+  </section>
+
+  <!-- Section Catalogue -->
+  <section id="catalogue" class="max-w-7xl mx-auto px-4 pb-16">
+    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
+      <div>
+        <h2 class="text-2xl font-bold text-white"><i class="fa-solid fa-store text-brand-cyan mr-2"></i>Catalogue des Produits</h2>
+        <p class="text-slate-400 text-sm mt-1">
+          Affichage : <span id="active-mode-badge" class="text-brand-cyan font-semibold">Prix Public TTC (TVA 19%)</span>
+          • <span id="results-count" class="text-slate-300">0 article(s)</span>
+        </p>
+      </div>
+
+      <!-- Filtres catégories -->
+      <div class="flex flex-wrap gap-2" id="category-filters">
+        <button onclick="setCategory('all')" data-cat="all" class="cat-btn bg-brand-blue text-white px-3.5 py-1.5 rounded-xl text-xs font-semibold transition">Tous</button>
+        <button onclick="setCategory('video')" data-cat="video" class="cat-btn bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-300 px-3.5 py-1.5 rounded-xl text-xs font-semibold transition">Vidéosurveillance</button>
+        <button onclick="setCategory('alarme')" data-cat="alarme" class="cat-btn bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-300 px-3.5 py-1.5 rounded-xl text-xs font-semibold transition">Alarme</button>
+        <button onclick="setCategory('interphonie')" data-cat="interphonie" class="cat-btn bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-300 px-3.5 py-1.5 rounded-xl text-xs font-semibold transition">Interphonie</button>
+        <button onclick="setCategory('reseau')" data-cat="reseau" class="cat-btn bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-300 px-3.5 py-1.5 rounded-xl text-xs font-semibold transition">Réseau & Stockage</button>
+        <button onclick="setCategory('accessoires')" data-cat="accessoires" class="cat-btn bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-300 px-3.5 py-1.5 rounded-xl text-xs font-semibold transition">Accessoires</button>
+      </div>
+    </div>
+
+    <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5"></div>
+    <div id="empty-state" class="hidden text-center py-16 bg-slate-900/50 border border-slate-800 rounded-2xl">
+      <i class="fa-solid fa-box-open text-4xl text-slate-600 mb-3"></i>
+      <p class="text-slate-300 font-medium">Aucun article ne correspond à votre recherche.</p>
+      <button onclick="resetFilters()" class="mt-3 text-brand-cyan text-sm hover:underline">Réinitialiser les filtres</button>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-brand-navy border-t border-slate-800 py-10 px-4">
+    <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8 text-sm text-slate-400">
+      <div>
+        <div id="footer-company" class="font-extrabold text-lg text-white mb-2">DAOUD PRO-TECH SECURITY SYSTEMS</div>
+        <p id="footer-slogan" class="text-xs leading-relaxed">Sécurité • Électricité • Réseaux informatiques • Technologies. Votre sécurité, notre priorité !</p>
+        <p class="text-xs mt-3 text-slate-500">Matricule fiscal : <span id="footer-mf">1973802W/B/C/000</span></p>
+      </div>
+      <div>
+        <div class="font-semibold text-white mb-2">Coordonnées officielles</div>
+        <ul class="space-y-1.5 text-xs">
+          <li><i class="fa-solid fa-location-dot text-brand-cyan w-4"></i> <span id="footer-address">Route Mahdia KM 9, Errached, Merkez Sebai, Sfax 3054</span></li>
+          <li><i class="fa-solid fa-phone text-brand-cyan w-4"></i> <span id="footer-phone">+216 21 764 612</span></li>
+          <li><i class="fa-solid fa-envelope text-brand-cyan w-4"></i> <span id="footer-email">daoudprotech@gmail.com</span></li>
+        </ul>
+      </div>
+      <div>
+        <div class="font-semibold text-white mb-2">Livraison, Paiement & Publication</div>
+        <ul class="space-y-1.5 text-xs">
+          <li><i class="fa-solid fa-money-bill-wave text-emerald-400 w-4"></i> Paiement à la livraison & retrait Sfax</li>
+          <li><i class="fa-solid fa-clock text-brand-cyan w-4"></i> <span id="footer-hours">Lun–Sam 8h30–19h</span></li>
+          <li><i class="fa-solid fa-circle-info text-amber-400 w-4"></i> Mode statique : auth & données stockées dans <code class="text-slate-300">localStorage</code> (export JSON/CSV inclus).</li>
+        </ul>
+      </div>
+    </div>
+    <div class="max-w-7xl mx-auto mt-8 pt-6 border-t border-slate-800/80 text-center text-xs text-slate-500">
+      © 2026 <span id="footer-copyright">DAOUD PRO-TECH SECURITY SYSTEMS</span> — Tous droits réservés.
+    </div>
+  </footer>
+
+  <!-- Panier latéral -->
+  <div id="cart-overlay" onclick="toggleCart(false)" class="fixed inset-0 bg-black/65 backdrop-blur-sm z-50 hidden"></div>
+  <aside id="cart-drawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-slate-950 border-l border-slate-800 z-50 transform translate-x-full transition-transform duration-300 flex flex-col shadow-2xl">
+    <div class="px-5 py-4 bg-brand-navy border-b border-slate-800 flex items-center justify-between">
+      <h3 class="font-bold text-white flex items-center gap-2">
+        <i class="fa-solid fa-cart-shopping text-brand-cyan"></i> Mon Panier
+      </h3>
+      <button onclick="toggleCart(false)" class="text-slate-400 hover:text-white p-1"><i class="fa-solid fa-xmark text-lg"></i></button>
+    </div>
+
+    <div class="flex-1 overflow-y-auto p-5 space-y-5">
+      <div id="cart-items" class="space-y-3"></div>
+      <div id="checkout-form" class="hidden pt-4 border-t border-slate-800 space-y-3">
+        <h4 class="text-sm font-bold text-white flex items-center gap-2">
+          <i class="fa-solid fa-file-signature text-brand-cyan"></i> Informations de commande
+        </h4>
+        <div class="grid grid-cols-1 gap-2.5 text-xs">
+          <div>
+            <label class="block text-slate-400 mb-1">Nom / Société *</label>
+            <input id="cust-name" type="text" placeholder="Ex: Mohamed Ali / Ste ABC" class="w-full bg-slate-900 border border-slate-700 focus:border-brand-cyan rounded-lg px-3 py-2 text-slate-100 outline-none" />
+          </div>
+          <div class="grid grid-cols-2 gap-2.5">
+            <div>
+              <label class="block text-slate-400 mb-1">Téléphone *</label>
+              <input id="cust-phone" type="tel" placeholder="Ex: 21 764 612" class="w-full bg-slate-900 border border-slate-700 focus:border-brand-cyan rounded-lg px-3 py-2 text-slate-100 outline-none" />
+            </div>
+            <div>
+              <label class="block text-slate-400 mb-1">Ville / Gouvernorat</label>
+              <select id="cust-city" class="w-full bg-slate-900 border border-slate-700 focus:border-brand-cyan rounded-lg px-3 py-2 text-slate-100 outline-none">
+                <option value="Sfax">Sfax</option>
+                <option value="Tunis">Tunis</option>
+                <option value="Sousse">Sousse</option>
+                <option value="Monastir">Monastir</option>
+                <option value="Mahdia">Mahdia</option>
+                <option value="Gabès">Gabès</option>
+                <option value="Médenine">Médenine</option>
+                <option value="Nabeul">Nabeul</option>
+                <option value="Bizerte">Bizerte</option>
+                <option value="Kairouan">Kairouan</option>
+                <option value="Autre gouvernorat">Autre gouvernorat</option>
+              </select>
+            </div>
+          </div>
+          <div>
+            <label class="block text-slate-400 mb-1">Mode de livraison</label>
+            <select id="cust-delivery" class="w-full bg-slate-900 border border-slate-700 focus:border-brand-cyan rounded-lg px-3 py-2 text-slate-100 outline-none">
+              <option value="Retrait Sfax (Route Mahdia KM 9)">Retrait Sfax (Route Mahdia KM 9)</option>
+              <option value="Livraison Express à domicile">Livraison Express à domicile</option>
+            </select>
+          </div>
+          <label class="flex items-center gap-2.5 bg-slate-900/90 border border-slate-800 rounded-lg p-2.5 cursor-pointer hover:border-brand-cyan/50 transition">
+            <input id="cust-install" type="checkbox" class="accent-brand-cyan w-4 h-4 rounded" />
+            <span class="text-slate-200 font-medium">Ajouter l'installation sur site (sur devis)</span>
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <div class="p-5 bg-brand-navy border-t border-slate-800 space-y-3">
+      <div class="space-y-1 text-xs">
+        <div class="flex justify-between text-slate-400">
+          <span>Sous-total HT</span>
+          <span id="cart-total-ht">0,000 DT</span>
+        </div>
+        <div class="flex justify-between text-slate-400">
+          <span>TVA (<span id="cart-tva-rate">19</span>%)</span>
+          <span id="cart-total-tva">0,000 DT</span>
+        </div>
+        <div class="flex justify-between text-base font-extrabold text-white pt-1.5 border-t border-slate-800">
+          <span>Total TTC</span>
+          <span id="cart-total-ttc" class="text-brand-cyan">0,000 DT</span>
+        </div>
+      </div>
+      <div class="flex gap-2">
+        <button onclick="clearCart()" class="bg-slate-900 hover:bg-red-950/60 border border-slate-700 hover:border-red-500/50 text-slate-300 hover:text-red-300 rounded-xl px-3 py-2.5 text-xs font-semibold transition" title="Vider le panier">
+          <i class="fa-solid fa-trash-can"></i>
+        </button>
+        <button onclick="sendWhatsAppOrder()" class="flex-1 bg-emerald-600 hover:bg-emerald-500 text-white font-bold rounded-xl py-2.5 text-sm shadow-lg shadow-emerald-600/20 flex items-center justify-center gap-2 transition">
+          <i class="fa-brands fa-whatsapp text-lg"></i> Commander sur WhatsApp
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Modal Demande de Devis -->
+  <div id="quote-modal" onclick="if(event.target===this) closeQuoteModal()" class="fixed inset-0 bg-black/75 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+    <div class="bg-slate-900 border border-slate-700 rounded-2xl max-w-lg w-full overflow-hidden shadow-2xl animate-fade-in">
+      <div class="px-5 py-4 bg-brand-navy border-b border-slate-800 flex items-center justify-between">
+        <h3 class="font-bold text-white flex items-center gap-2"><i class="fa-solid fa-file-invoice text-brand-cyan"></i> Demande de devis rapide</h3>
+        <button onclick="closeQuoteModal()" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark text-lg"></i></button>
+      </div>
+      <form onsubmit="submitQuoteWhatsApp(event)" class="p-5 space-y-3 text-xs">
+        <div>
+          <label class="block text-slate-400 mb-1">Nom / Société *</label>
+          <input id="q-name" required type="text" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-white outline-none focus:border-brand-cyan" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-slate-400 mb-1">Téléphone *</label>
+            <input id="q-phone" required type="tel" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-white outline-none focus:border-brand-cyan" />
+          </div>
+          <div>
+            <label class="block text-slate-400 mb-1">Type de projet</label>
+            <select id="q-type" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-white outline-none focus:border-brand-cyan">
+              <option value="Vidéosurveillance HD / IP">Vidéosurveillance HD / IP</option>
+              <option value="Alarme Ajax / Filiaire">Alarme Ajax / Filiaire</option>
+              <option value="Vidéophone / Contrôle d'accès">Vidéophone / Contrôle d'accès</option>
+              <option value="Baie Réseau & Câblage">Baie Réseau & Câblage</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label class="block text-slate-400 mb-1">Détails (nombre de caméras, surface, installation)</label>
+          <textarea id="q-notes" rows="3" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-white outline-none focus:border-brand-cyan" placeholder="Ex : 4 caméras extérieures 3K + disque dur 2To + pose à Sfax..."></textarea>
+        </div>
+        <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-bold rounded-xl py-2.5 text-sm transition">
+          <i class="fa-brands fa-whatsapp mr-2"></i> Envoyer le devis sur WhatsApp
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Aperçu Produit -->
+  <div id="preview-modal" onclick="if(event.target===this) closePreview()" class="fixed inset-0 bg-black/75 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+    <div class="bg-slate-900 border border-slate-700 rounded-2xl max-w-2xl w-full overflow-hidden shadow-2xl animate-fade-in">
+      <div class="flex items-center justify-between px-5 py-3.5 bg-brand-navy border-b border-slate-800">
+        <h3 id="preview-title" class="font-bold text-white text-sm sm:text-base truncate pr-4">Fiche produit</h3>
+        <button onclick="closePreview()" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark text-lg"></i></button>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2">
+        <div id="preview-media" class="product-img-wrap h-64 sm:h-auto flex items-center justify-center p-6"></div>
+        <div class="p-5 flex flex-col justify-between gap-4">
+          <div class="space-y-2">
+            <span id="preview-ref" class="inline-block bg-slate-800 text-brand-cyan text-xs font-mono px-2.5 py-1 rounded-lg">REF</span>
+            <p id="preview-desc" class="text-slate-300 text-xs sm:text-sm leading-relaxed"></p>
+            <div id="preview-meta" class="text-xs text-slate-400 space-y-1 pt-2 border-t border-slate-800"></div>
+          </div>
+          <div class="space-y-3">
+            <div>
+              <div id="preview-price-main" class="text-2xl font-extrabold text-white">0,000 DT</div>
+              <div id="preview-price-sub" class="text-xs text-slate-400"></div>
+            </div>
+            <button id="preview-add-btn" class="w-full bg-gradient-to-r from-brand-blue to-cyan-500 hover:from-blue-500 hover:to-cyan-400 text-white font-semibold rounded-xl py-2.5 text-sm transition">
+              <i class="fa-solid fa-cart-plus mr-2"></i> Ajouter au panier
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Connexion Administrateur (Login Gate) -->
+  <div id="login-modal" onclick="if(event.target===this) closeLoginModal()" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+    <div class="bg-slate-950 border border-slate-700 rounded-2xl max-w-md w-full overflow-hidden shadow-2xl animate-fade-in">
+      <div class="px-5 py-4 bg-brand-navy border-b border-slate-800 flex items-center justify-between">
+        <h3 class="font-bold text-white flex items-center gap-2">
+          <i class="fa-solid fa-shield-halved text-amber-400"></i> Connexion Administrateur
+        </h3>
+        <button onclick="closeLoginModal()" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark text-lg"></i></button>
+      </div>
+      <form onsubmit="handleAdminLogin(event)" class="p-5 space-y-4">
+        <div class="bg-amber-500/10 border border-amber-500/30 rounded-xl p-3 text-xs text-amber-200 leading-relaxed">
+          <i class="fa-solid fa-circle-info mr-1.5"></i>
+          Application statique sans backend : l'authentification et les modifications sont vérifiées et enregistrées côté navigateur (<code>localStorage</code>).
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-1">Email / Identifiant Admin</label>
+          <input id="login-email" type="text" required value="admin@daoudprotech.tn" class="w-full bg-slate-900 border border-slate-700 focus:border-brand-cyan rounded-xl px-3.5 py-2.5 text-sm text-white outline-none" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-1">Mot de passe</label>
+          <input id="login-password" type="password" required placeholder="••••••••••••" class="w-full bg-slate-900 border border-slate-700 focus:border-brand-cyan rounded-xl px-3.5 py-2.5 text-sm text-white outline-none" />
+        </div>
+        <p id="login-error" class="hidden text-xs text-red-400 font-medium"></p>
+        <div class="text-[11px] text-slate-400 bg-slate-900/70 border border-slate-800 rounded-lg px-3 py-2">
+          Identifiants par défaut : <span class="text-slate-200 font-mono">admin@daoudprotech.tn</span> / <span class="text-slate-200 font-mono">DaoudAdmin2026</span>
+        </div>
+        <button type="submit" class="w-full bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-slate-950 font-extrabold rounded-xl py-2.5 text-sm transition">
+          <i class="fa-solid fa-right-to-bracket mr-2"></i> Se connecter au Back-Office
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Back-Office Administrateur (Protégé) -->
+  <div id="admin-modal" onclick="if(event.target===this) closeAdminModal()" class="fixed inset-0 bg-black/85 backdrop-blur-sm z-50 hidden items-center justify-center p-2 sm:p-5">
+    <div class="bg-slate-950 border border-slate-700 rounded-2xl w-full max-w-6xl max-h-[94vh] flex flex-col overflow-hidden shadow-2xl animate-fade-in">
+      <!-- En-tête Admin -->
+      <div class="px-5 py-4 bg-brand-navy border-b border-slate-800 flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h3 class="font-bold text-white text-base sm:text-lg flex items-center gap-2">
+            <i class="fa-solid fa-sliders text-amber-400"></i> Back-Office Administrateur
+            <span id="admin-session-email" class="text-xs font-mono text-emerald-400 bg-emerald-500/10 border border-emerald-500/30 px-2.5 py-0.5 rounded-full"></span>
+          </h3>
+          <p class="text-xs text-slate-400">Gérez les articles, photos (URL ou upload local), coordonnées de l'entreprise et sauvegardes.</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button onclick="logoutAdmin()" class="bg-red-950/60 hover:bg-red-900/70 border border-red-500/40 text-red-200 rounded-lg px-3 py-1.5 text-xs font-semibold transition">
+            <i class="fa-solid fa-right-from-bracket mr-1"></i> Déconnexion
+          </button>
+          <button onclick="closeAdminModal()" class="text-slate-300 hover:text-white bg-slate-900 border border-slate-700 rounded-lg px-3 py-1.5 text-xs font-semibold">
+            <i class="fa-solid fa-xmark mr-1"></i> Fermer
+          </button>
+        </div>
+      </div>
+
+      <!-- Onglets Admin -->
+      <div class="px-5 pt-3 bg-slate-900/70 border-b border-slate-800 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex gap-2">
+          <button id="tab-articles" onclick="switchAdminTab('articles')" class="admin-tab px-4 py-2 rounded-t-xl text-xs font-bold bg-slate-950 text-brand-cyan border-t border-x border-slate-800">
+            <i class="fa-solid fa-boxes-stacked mr-1.5"></i> Articles & Photos
+          </button>
+          <button id="tab-coords" onclick="switchAdminTab('coords')" class="admin-tab px-4 py-2 rounded-t-xl text-xs font-semibold text-slate-400 hover:text-white">
+            <i class="fa-solid fa-address-card mr-1.5"></i> Coordonnées & Marges
+          </button>
+          <button id="tab-security" onclick="switchAdminTab('security')" class="admin-tab px-4 py-2 rounded-t-xl text-xs font-semibold text-slate-400 hover:text-white">
+            <i class="fa-solid fa-key mr-1.5"></i> Sécurité & Backup JSON/CSV
+          </button>
+        </div>
+      </div>
+
+      <!-- Contenu Onglet 1 : Articles & Photos -->
+      <div id="admin-panel-articles" class="flex-1 overflow-auto p-4 space-y-4">
+        <!-- Formulaire Ajout / Édition d'article -->
+        <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <h4 id="editor-heading" class="text-sm font-bold text-white"><i class="fa-solid fa-plus-circle text-brand-cyan mr-1.5"></i> Ajouter un nouvel article</h4>
+            <button id="cancel-edit-btn" onclick="cancelArticleEdit()" class="hidden text-xs text-slate-400 hover:text-white underline">Annuler l'édition</button>
+          </div>
+          <form onsubmit="saveArticleForm(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+            <input id="edit-id" type="hidden" />
+            <div>
+              <label class="block text-slate-400 mb-1">Référence *</label>
+              <input id="edit-ref" required type="text" placeholder="Ex: DS-2CE16K0T-LFS" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-white outline-none focus:border-brand-cyan" />
+            </div>
+            <div class="sm:col-span-2">
+              <label class="block text-slate-400 mb-1">Désignation *</label>
+              <input id="edit-name" required type="text" placeholder="Nom complet du produit" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-white outline-none focus:border-brand-cyan" />
+            </div>
+            <div>
+              <label class="block text-slate-400 mb-1">Catégorie</label>
+              <select id="edit-category" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-white outline-none focus:border-brand-cyan">
+                <option value="video">Vidéosurveillance</option>
+                <option value="alarme">Alarme</option>
+                <option value="interphonie">Interphonie</option>
+                <option value="reseau">Réseau & Stockage</option>
+                <option value="accessoires">Accessoires</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-slate-400 mb-1">Prix d'achat HT (DT) *</label>
+              <input id="edit-purchase" required type="number" step="0.001" min="0" value="0.000" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-white outline-none focus:border-brand-cyan" />
+            </div>
+            <div>
+              <label class="block text-slate-400 mb-1">Quantité en stock *</label>
+              <input id="edit-stock" required type="number" step="1" min="0" value="1" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-white outline-none focus:border-brand-cyan" />
+            </div>
+            <div>
+              <label class="block text-slate-400 mb-1">Fournisseur</label>
+              <input id="edit-supplier" type="text" value="MSD" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-white outline-none focus:border-brand-cyan" />
+            </div>
+            <div>
+              <label class="block text-slate-400 mb-1">Fallback SVG</label>
+              <select id="edit-svg" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-white outline-none focus:border-brand-cyan">
+                <option value="xvr">XVR / NVR</option>
+                <option value="bullet">Caméra Tube</option>
+                <option value="dome">Caméra Dôme</option>
+                <option value="ajax-hub">Centrale Ajax</option>
+                <option value="ajax-motion">Détecteur IR</option>
+                <option value="ajax-siren">Sirène</option>
+                <option value="contact">Contact</option>
+                <option value="alarm-panel">Centrale Alarme</option>
+                <option value="intercom">Vidéophone</option>
+                <option value="rack">Baie 9U</option>
+                <option value="hdd">Disque Dur</option>
+                <option value="hdmi">HDMI</option>
+                <option value="psu">Alimentation</option>
+                <option value="bnc">BNC</option>
+                <option value="tube">Tube PVC</option>
+              </select>
+            </div>
+
+            <!-- Gestion Photo : URL + Upload Local FileReader -->
+            <div class="sm:col-span-2 lg:col-span-3 grid grid-cols-1 sm:grid-cols-2 gap-3 items-end">
+              <div>
+                <label class="block text-slate-400 mb-1">URL de la photo (optionnel)</label>
+                <input id="edit-image-url" type="url" placeholder="https://..." oninput="updateEditorPreview()" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-white outline-none focus:border-brand-cyan" />
+              </div>
+              <div>
+                <label class="block text-slate-400 mb-1">Ou importer une photo locale (FileReader)</label>
+                <input id="edit-image-file" type="file" accept="image/*" onchange="handlePhotoUpload(event)" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-slate-300 file:mr-2 file:py-1 file:px-2.5 file:rounded-md file:border-0 file:text-xs file:font-semibold file:bg-brand-blue file:text-white hover:file:bg-blue-500" />
+              </div>
+            </div>
+
+            <div class="flex items-center gap-3 bg-slate-950 border border-slate-800 rounded-xl p-2">
+              <div id="edit-photo-preview" class="product-img-wrap w-16 h-14 rounded-lg flex items-center justify-center p-1 shrink-0"></div>
+              <div class="flex-1 min-w-0">
+                <div class="text-[11px] text-slate-300 font-semibold">Aperçu photo</div>
+                <button type="button" onclick="clearEditorPhoto()" class="text-[10px] text-red-400 hover:underline">Effacer photo</button>
+              </div>
+            </div>
+
+            <div class="sm:col-span-2 lg:col-span-3">
+              <label class="block text-slate-400 mb-1">Description technique</label>
+              <input id="edit-desc" type="text" placeholder="Spécifications courtes..." class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-white outline-none focus:border-brand-cyan" />
+            </div>
+            <div class="flex items-end">
+              <button type="submit" class="w-full bg-gradient-to-r from-brand-blue to-cyan-500 hover:from-blue-500 hover:to-cyan-400 text-white font-bold rounded-xl py-2.5 transition">
+                <i class="fa-solid fa-floppy-disk mr-1.5"></i> Enregistrer l'article
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Tableau des articles -->
+        <div class="overflow-x-auto border border-slate-800 rounded-2xl">
+          <table class="w-full text-left border-collapse text-xs">
+            <thead>
+              <tr class="bg-slate-900 text-slate-300 uppercase tracking-wider border-b border-slate-800">
+                <th class="p-2.5">Photo</th>
+                <th class="p-2.5">Réf.</th>
+                <th class="p-2.5">Désignation</th>
+                <th class="p-2.5 text-right">Achat HT</th>
+                <th class="p-2.5 text-right">Vente TTC</th>
+                <th class="p-2.5 text-center">Stock</th>
+                <th class="p-2.5 text-center">Visible</th>
+                <th class="p-2.5 text-center">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="admin-articles-body" class="divide-y divide-slate-800/80 bg-slate-950"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Contenu Onglet 2 : Coordonnées & Marges -->
+      <div id="admin-panel-coords" class="hidden flex-1 overflow-auto p-5">
+        <form onsubmit="saveCoordsForm(event)" class="max-w-3xl space-y-4 text-xs">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-slate-400 mb-1">Nom de l'entreprise</label>
+              <input id="coord-company" type="text" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-white outline-none focus:border-brand-cyan" />
+            </div>
+            <div>
+              <label class="block text-slate-400 mb-1">Slogan / Sous-titre</label>
+              <input id="coord-slogan" type="text" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-white outline-none focus:border-brand-cyan" />
+            </div>
+            <div>
+              <label class="block text-slate-400 mb-1">Téléphone / WhatsApp (format international)</label>
+              <input id="coord-phone" type="text" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-white outline-none focus:border-brand-cyan" />
+            </div>
+            <div>
+              <label class="block text-slate-400 mb-1">Email officiel</label>
+              <input id="coord-email" type="email" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-white outline-none focus:border-brand-cyan" />
+            </div>
+            <div>
+              <label class="block text-slate-400 mb-1">Matricule fiscal</label>
+              <input id="coord-mf" type="text" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-white outline-none focus:border-brand-cyan" />
+            </div>
+            <div>
+              <label class="block text-slate-400 mb-1">Ville / Région</label>
+              <input id="coord-city" type="text" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-white outline-none focus:border-brand-cyan" />
+            </div>
+            <div class="sm:col-span-2">
+              <label class="block text-slate-400 mb-1">Adresse complète</label>
+              <input id="coord-address" type="text" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-white outline-none focus:border-brand-cyan" />
+            </div>
+            <div class="sm:col-span-2">
+              <label class="block text-slate-400 mb-1">Horaires d'ouverture</label>
+              <input id="coord-hours" type="text" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-white outline-none focus:border-brand-cyan" />
+            </div>
+            <div>
+              <label class="block text-slate-400 mb-1">Marge globale (%)</label>
+              <input id="coord-margin" type="number" step="0.5" min="0" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-brand-cyan font-bold outline-none focus:border-brand-cyan" />
+            </div>
+            <div>
+              <label class="block text-slate-400 mb-1">TVA (%)</label>
+              <input id="coord-tva" type="number" step="0.5" min="0" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-white font-bold outline-none focus:border-brand-cyan" />
+            </div>
+          </div>
+          <button type="submit" class="bg-emerald-600 hover:bg-emerald-500 text-white font-bold rounded-xl px-6 py-2.5 text-sm transition">
+            <i class="fa-solid fa-check mr-2"></i> Sauvegarder les coordonnées et marges
+          </button>
+        </form>
+      </div>
+
+      <!-- Contenu Onglet 3 : Sécurité & Backup JSON/CSV -->
+      <div id="admin-panel-security" class="hidden flex-1 overflow-auto p-5 space-y-6 text-xs">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <form onsubmit="saveCredentialsForm(event)" class="bg-slate-900 border border-slate-800 rounded-2xl p-5 space-y-3">
+            <h4 class="text-sm font-bold text-white"><i class="fa-solid fa-key text-amber-400 mr-1.5"></i> Changer les identifiants Admin</h4>
+            <div>
+              <label class="block text-slate-400 mb-1">Nouvel email Admin</label>
+              <input id="sec-email" type="email" required class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white outline-none focus:border-brand-cyan" />
+            </div>
+            <div>
+              <label class="block text-slate-400 mb-1">Nouveau mot de passe (min. 6 car.)</label>
+              <input id="sec-password" type="password" required minlength="6" placeholder="Nouveau mot de passe" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white outline-none focus:border-brand-cyan" />
+            </div>
+            <button type="submit" class="bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold rounded-xl px-4 py-2 text-xs transition">
+              Mettre à jour les identifiants
+            </button>
+          </form>
+
+          <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5 space-y-3">
+            <h4 class="text-sm font-bold text-white"><i class="fa-solid fa-database text-brand-cyan mr-1.5"></i> Sauvegarde & Export (PWA / Excel)</h4>
+            <div class="flex flex-wrap gap-2">
+              <button onclick="exportCSV()" class="bg-emerald-600 hover:bg-emerald-500 text-white font-semibold rounded-xl px-3.5 py-2 transition">
+                <i class="fa-solid fa-file-excel mr-1"></i> Exporter CSV
+              </button>
+              <button onclick="exportJSON()" class="bg-brand-blue hover:bg-blue-500 text-white font-semibold rounded-xl px-3.5 py-2 transition">
+                <i class="fa-solid fa-file-code mr-1"></i> Exporter JSON
+              </button>
+              <label class="bg-slate-800 hover:bg-slate-700 border border-slate-600 text-white font-semibold rounded-xl px-3.5 py-2 cursor-pointer transition">
+                <i class="fa-solid fa-file-import mr-1"></i> Importer JSON
+                <input type="file" accept="application/json" onchange="importJSON(event)" class="hidden" />
+              </label>
+            </div>
+            <button onclick="resetAllDefault()" class="text-red-400 hover:text-red-300 border border-red-500/30 bg-red-950/30 rounded-xl px-3.5 py-2 font-semibold transition">
+              <i class="fa-solid fa-rotate-left mr-1"></i> Réinitialiser tout le stock par défaut
+            </button>
+          </div>
+        </div>
+
+        <div class="bg-slate-900/70 border border-slate-800 rounded-2xl p-5 text-slate-300 space-y-2 leading-relaxed">
+          <h4 class="text-sm font-bold text-white"><i class="fa-solid fa-globe text-brand-cyan mr-1.5"></i> Publier sur une vraie adresse web</h4>
+          <p>Pour publier ce fichier unique <code class="text-brand-cyan">index.html</code> en ligne : déposez-le sur <strong>GitHub Pages</strong>, <strong>Netlify Drop</strong> ou <strong>Vercel</strong>. Pour une sécurité administrateur renforcée en production, ajoutez un backend (Firebase Auth, Supabase ou API Node/PHP) plutôt qu'une vérification uniquement côté client.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast notification -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 bg-brand-navy border border-brand-cyan/50 text-white px-4 py-2.5 rounded-xl shadow-2xl text-xs font-semibold flex items-center gap-2 opacity-0 pointer-events-none transition-all duration-300 z-[60]">
+    <i class="fa-solid fa-circle-check text-emerald-400"></i>
+    <span id="toast-msg">Notification</span>
+  </div>
+
+  <script>
+    // =========================================================================
+    // CONFIGURATION, AUTHENTIFICATION CLIENT & DONNÉES
+    // =========================================================================
+    const STORAGE_KEY = 'daoud_protech_store_v3';
+    const SESSION_KEY = 'daoud_protech_admin_session_v1';
+
+    const DEFAULT_SETTINGS = {
+      marginPercent: 25,
+      tvaPercent: 19,
+      priceMode: 'ttc',
+      company: 'DAOUD PRO-TECH SECURITY SYSTEMS',
+      slogan: 'Sécurité • Électricité • Réseaux informatiques • Technologies. Votre sécurité, notre priorité !',
+      phone: '+216 21 764 612',
+      email: 'daoudprotech@gmail.com',
+      mf: '1973802W/B/C/000',
+      address: 'Route Mahdia KM 9, Errached, Merkez Sebai, Sfax 3054',
+      city: 'Sfax, Tunisie',
+      hours: 'Lun–Sam 8h30–19h • Sfax & Tunisie'
+    };
+
+    const DEFAULT_AUTH = {
+      email: 'admin@daoudprotech.tn',
+      passwordHash: '4f3c8e9a1b7d2c6f' // hash léger client-side (demo statique)
+    };
+
+    function simpleHash(str) {
+      let h = 2166136261;
+      for (let i = 0; i < str.length; i++) {
+        h ^= str.charCodeAt(i);
+        h = Math.imul(h, 16777619);
+      }
+      return (h >>> 0).toString(16);
+    }
+
+    // Initialisation du hash par défaut pour DaoudAdmin2026
+    const DEFAULT_PASSWORD_HASH = simpleHash('DaoudAdmin2026');
+
+    const DEFAULT_PRODUCTS = [
+      { id: 'p01', ref: 'IDS-7216HUHI-M2/X', name: 'XVR 5MP 16 Chaînes AcuSearch Hikvision', category: 'video', supplier: 'MSD', purchaseHT: 1150.000, stock: 1, visible: true, svgType: 'xvr', image: 'https://www.hikvision.com/content/dam/hikvision/products/S000000001/S000000002/S000000021/S000000022/OFR000004/M000000008/images/iDS-7216HUHI-M2-S.png', desc: 'Enregistreur hybride 16 voies jusqu’à 5MP avec recherche intelligente AcuSearch.' },
+      { id: 'p02', ref: 'IDS-7216HQHI-M1/E', name: 'XVR 16CH 5MP/3K AcuSense Hikvision', category: 'video', supplier: 'MSD', purchaseHT: 499.000, stock: 1, visible: true, svgType: 'xvr', image: 'https://www.hikvision.com/content/dam/hikvision/products/S000000001/S000000002/S000000021/S000000022/OFR000004/M000000008/images/iDS-7216HQHI-M1-S.png', desc: 'Enregistreur 16 canaux AcuSense haute performance pour vidéosurveillance commerciale.' },
+      { id: 'p03', ref: 'IDS-7208HUHI-M1/T', name: 'DVR AcuSense 8CH 5MP + 16CH IP Hikvision', category: 'video', supplier: 'Telesys', purchaseHT: 530.000, stock: 1, visible: true, svgType: 'xvr', image: 'https://www.hikvision.com/content/dam/hikvision/products/S000000001/S000000002/S000000021/S000000022/OFR000004/M000000008/images/iDS-7208HUHI-M1-S.png', desc: 'Protection périmétrique 4 canaux, 1 HDMI/1 VGA/1 SATA jusqu’à 10 To. (Telesys 18/12/2026)' },
+      { id: 'p04', ref: 'DS-7108NI-Q1/8P/M', name: 'NVR 8CH / 8 PoE / 6MP Hikvision', category: 'video', supplier: 'MSD', purchaseHT: 349.000, stock: 1, visible: true, svgType: 'xvr', image: '', desc: 'Enregistreur réseau IP 8 ports PoE intégrés, résolution jusqu’à 6 mégapixels.' },
+      { id: 'p05', ref: 'IDS-7208HQHI-M1/E', name: 'XVR 8CH UP TO 5MP/3K AI Hikvision', category: 'video', supplier: 'MSD', purchaseHT: 299.000, stock: 2, visible: true, svgType: 'xvr', image: '', desc: 'Enregistreur 8 voies intelligent compatible caméras THD jusqu’à 5MP / 3K.' },
+      { id: 'p06', ref: 'IDS-7204HQHI-M1/E', name: 'XVR 4CH UP TO 5MP/3K AI Hikvision', category: 'video', supplier: 'MSD', purchaseHT: 195.000, stock: 1, visible: true, svgType: 'xvr', image: '', desc: 'Enregistreur compact 4 voies avec détection IA pour maison ou boutique.' },
+      { id: 'p07', ref: 'DS-2CD1027G2H-LIU', name: 'Caméra IP 2MP ColorVu + Micro Hikvision', category: 'video', supplier: 'MSD', purchaseHT: 140.000, stock: 8, visible: true, svgType: 'bullet', image: '', desc: 'Caméra réseau IP ColorVu couleur 24/7 avec Smart Hybrid Light et microphone.' },
+      { id: 'p08', ref: 'DS-2CE16K0T-LFS', name: 'Caméra HD Tube 3K Smart Hybrid Light Hikvision', category: 'video', supplier: 'Telesys', purchaseHT: 110.000, stock: 7, visible: true, svgType: 'bullet', image: '', desc: 'Objectif 2.8 mm, IR 30m / ColorVu 20m, micro intégré, IP67. (Telesys + MSD)' },
+      { id: 'p09', ref: 'DS-2CE70KF0T-MFS', name: 'THD Dôme 3K ColorVu + Micro Hikvision', category: 'video', supplier: 'MSD', purchaseHT: 125.000, stock: 7, visible: true, svgType: 'dome', image: '', desc: 'Dôme intérieur/extérieur 3K image couleur de nuit et audio intégré.' },
+      { id: 'p10', ref: 'AJAX-HUB', name: 'Centrale Alarme Sans Fil Ajax (100 pts)', category: 'alarme', supplier: 'Dari smart', purchaseHT: 750.000, stock: 1, visible: true, svgType: 'ajax-hub', image: '', desc: 'Centrale sans fil professionnelle jusqu’à 100 points, connexion Ethernet.' },
+      { id: 'p11', ref: 'AJAX-MOTION', name: 'Détecteur IR Sans Fil Bidirectionnel Ajax', category: 'alarme', supplier: 'Dari smart', purchaseHT: 125.000, stock: 1, visible: true, svgType: 'ajax-motion', image: '', desc: 'Détecteur infrarouge sans fil immunisé contre les animaux domestiques.' },
+      { id: 'p12', ref: 'AJAX-SIREN-EXT', name: 'Sirène Externe Sans Fil Ajax (85-113 dB)', category: 'alarme', supplier: 'Dari smart', purchaseHT: 294.168, stock: 1, visible: true, svgType: 'ajax-siren', image: '', desc: 'Sirène extérieure sans fil puissance sonore réglable de 85 dB à 113 dB.' },
+      { id: 'p13', ref: 'AJAX-DOOR', name: 'Contact Magnétique Sans Fil Ajax', category: 'alarme', supplier: 'Dari smart', purchaseHT: 85.000, stock: 1, visible: true, svgType: 'contact', image: '', desc: 'Détecteur d’ouverture de porte et fenêtre sans fil haute fiabilité.' },
+      { id: 'p14', ref: 'CX64-KIT', name: 'Centrale CX64 + SR136 + K-LCDBLUE', category: 'alarme', supplier: 'BL 000585', purchaseHT: 666.000, stock: 1, visible: true, svgType: 'alarm-panel', image: '', desc: 'Centrale d’alarme filaire/hybride complète avec sirène et clavier LCD bleu.' },
+      { id: 'p15', ref: 'VITA24-KIT', name: 'Centrale VITA24 + KLCD-BLUE + SR136 + X4W', category: 'alarme', supplier: 'TSS', purchaseHT: 925.000, stock: 1, visible: true, svgType: 'alarm-panel', image: '', desc: 'Kit centrale d’alarme avancé avec clavier LCD et transmetteur.' },
+      { id: 'p16', ref: 'KIS313-P', name: 'Kit Vidéophone Hybride 4 Fils Écran 7" Hikvision', category: 'interphonie', supplier: 'Telesys', purchaseHT: 510.000, stock: 1, visible: true, svgType: 'intercom', image: '', desc: 'Écran 7 pouces avec enregistrement intégré, installation hybride 4 fils. (Telesys 18/12/2026)' },
+      { id: 'p17', ref: 'RACK-9U-400', name: 'Armoire Réseau 9U Profondeur 400 Noir', category: 'reseau', supplier: 'Dari smart', purchaseHT: 140.000, stock: 1, visible: true, svgType: 'rack', image: '', desc: 'Baie murale 9U professionnelle porte vitrée pour NVR/XVR et switch.' },
+      { id: 'p18', ref: 'HDD-2TB-SURV', name: 'Disque Dur Vidéosurveillance 2 To', category: 'reseau', supplier: 'Dari smart', purchaseHT: 230.000, stock: 2, visible: true, svgType: 'hdd', image: '', desc: 'Disque dur interne 2 To optimisé pour l’enregistrement continu 24/7.' },
+      { id: 'p19', ref: 'HDMI-EXT-60M', name: 'Câble HDMI Extender 60M Rouge', category: 'accessoires', supplier: 'Dari smart', purchaseHT: 66.000, stock: 2, visible: true, svgType: 'hdmi', image: '', desc: 'Prolongateur HDMI longue distance jusqu’à 60 mètres sur câble réseau.' },
+      { id: 'p20', ref: 'PSU-12V-2A', name: 'Alimentation Caméra 12V 2A', category: 'accessoires', supplier: 'Dari smart', purchaseHT: 18.000, stock: 1, visible: true, svgType: 'psu', image: '', desc: 'Bloc d’alimentation stabilisé 12V 2A pour caméra de surveillance.' },
+      { id: 'p21', ref: 'BNC-VIS', name: 'Connecteur BNC à Vis (Unité)', category: 'accessoires', supplier: 'Dari smart', purchaseHT: 0.750, stock: 50, visible: true, svgType: 'bnc', image: '', desc: 'Connecteur coaxial BNC à vis rapide pour installation caméras HD.' },
+      { id: 'p22', ref: 'TUBE-IRO-20', name: 'Tube PVC IRO DN 20 Gris', category: 'accessoires', supplier: 'TSS', purchaseHT: 0.725, stock: 300, visible: true, svgType: 'tube', image: '', desc: 'Tube rigide isolant DN 20 pour passage et protection de câbles.' }
+    ];
+
+    const PACKS = [
+      {
+        id: 'pack-video-4',
+        name: 'Pack Maison Sécurisée 4 Caméras 3K',
+        ref: 'PACK-VID4-3K',
+        desc: '1 XVR 4CH 5MP/3K AI + 4 Caméras HD Tube 3K Smart Hybrid Light + Disque Dur 2 To + Connecteurs BNC.',
+        purchaseHT: 195 + (4 * 110) + 230 + (8 * 0.75),
+        svgType: 'pack-video',
+        badge: 'Meilleure vente'
+      },
+      {
+        id: 'pack-ajax-starter',
+        name: 'Pack Alarme Sans Fil Ajax Starter',
+        ref: 'PACK-AJAX-PRO',
+        desc: 'Centrale Ajax Ethernet + Contact magnétique + Détecteur IR anti-animaux + Sirène externe sans fil.',
+        purchaseHT: 750 + 85 + 125 + 294.168,
+        svgType: 'pack-ajax',
+        badge: 'Sans fil'
+      },
+      {
+        id: 'pack-reseau-9u',
+        name: 'Pack Baie Réseau & Stockage 9U',
+        ref: 'PACK-RACK-9U',
+        desc: 'Armoire réseau 9U prof. 400 + Disque Dur 2 To vidéosurveillance + HDMI Extender 60m.',
+        purchaseHT: 140 + 230 + 66,
+        svgType: 'rack',
+        badge: 'Spécial Pro'
+      }
+    ];
+
+    let state = {
+      settings: { ...DEFAULT_SETTINGS },
+      auth: { email: DEFAULT_AUTH.email, passwordHash: DEFAULT_PASSWORD_HASH },
+      products: JSON.parse(JSON.stringify(DEFAULT_PRODUCTS)),
+      cart: [],
+      category: 'all',
+      search: '',
+      editorTempPhoto: ''
+    };
+
+    let adminSession = null;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed.settings) state.settings = { ...DEFAULT_SETTINGS, ...parsed.settings };
+          if (parsed.auth) state.auth = { ...state.auth, ...parsed.auth };
+          if (Array.isArray(parsed.products) && parsed.products.length > 0) state.products = parsed.products;
+          if (Array.isArray(parsed.cart)) state.cart = parsed.cart;
+        }
+        const sess = sessionStorage.getItem(SESSION_KEY);
+        if (sess) adminSession = JSON.parse(sess);
+      } catch (e) {
+        console.warn('Erreur chargement localStorage:', e);
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          settings: state.settings,
+          auth: state.auth,
+          products: state.products,
+          cart: state.cart
+        }));
+      } catch (e) {
+        showToast('Stockage local plein (réduisez la taille des photos uploadées)');
+      }
+    }
+
+    // =========================================================================
+    // PRIX & FORMATAGE
+    // =========================================================================
+    function formatDT(val) {
+      return Number(val || 0).toFixed(3).replace('.', ',') + ' DT';
+    }
+    function getSaleHT(purchaseHT) {
+      return Number(purchaseHT || 0) * (1 + Number(state.settings.marginPercent || 0) / 100);
+    }
+    function getSaleTTC(purchaseHT) {
+      return getSaleHT(purchaseHT) * (1 + Number(state.settings.tvaPercent || 0) / 100);
+    }
+    function getDisplayPrice(purchaseHT) {
+      return state.settings.priceMode === 'ttc' ? getSaleTTC(purchaseHT) : getSaleHT(purchaseHT);
+    }
+    function cleanPhoneDigits(phone) {
+      return (phone || '').replace(/[^\d]/g, '') || '21621764612';
+    }
+
+    // =========================================================================
+    // SVG FALLBACKS
+    // =========================================================================
+    function getSvgMarkup(type) {
+      const c = 'class="w-full h-full max-h-40 object-contain drop-shadow-md" viewBox="0 0 180 120" fill="none" xmlns="http://www.w3.org/2000/svg"';
+      const map = {
+        'xvr': `<svg ${c}><rect x="20" y="38" width="140" height="44" rx="6" fill="#0F172A" stroke="#334155" stroke-width="2"/><circle cx="38" cy="68" r="3" fill="#00C2FF"/><circle cx="48" cy="68" r="3" fill="#10B981"/><text x="30" y="30" fill="#0066FF" font-size="11" font-weight="700" font-family="Inter,sans-serif">XVR / NVR AI</text></svg>`,
+        'bullet': `<svg ${c}><path d="M25 60H55L70 46H122L135 55V72L122 80H62L52 68H25V60Z" fill="#F8FAFC" stroke="#94A3B8" stroke-width="2"/><circle cx="122" cy="64" r="10" fill="#0F172A"/><circle cx="122" cy="64" r="4" fill="#00C2FF"/></svg>`,
+        'dome': `<svg ${c}><ellipse cx="90" cy="48" rx="48" ry="14" fill="#E2E8F0" stroke="#94A3B8" stroke-width="2"/><path d="M46 48C46 82 65 96 90 96C115 96 134 82 134 48" fill="#0F172A"/><circle cx="90" cy="70" r="10" fill="#00C2FF"/></svg>`,
+        'ajax-hub': `<svg ${c}><rect x="46" y="20" width="88" height="80" rx="16" fill="#0F172A" stroke="#334155" stroke-width="2.5"/><text x="90" y="64" text-anchor="middle" fill="#F8FAFC" font-size="16" font-weight="800" font-family="Inter,sans-serif">AJAX</text></svg>`,
+        'ajax-motion': `<svg ${c}><rect x="64" y="20" width="52" height="80" rx="20" fill="#F8FAFC" stroke="#94A3B8" stroke-width="2"/><circle cx="90" cy="80" r="3" fill="#0066FF"/></svg>`,
+        'ajax-siren': `<svg ${c}><rect x="48" y="24" width="84" height="72" rx="14" fill="#F8FAFC" stroke="#EF4444" stroke-width="3"/><text x="90" y="65" text-anchor="middle" fill="#0F172A" font-size="13" font-weight="800" font-family="Inter,sans-serif">113 dB</text></svg>`,
+        'contact': `<svg ${c}><rect x="58" y="22" width="24" height="76" rx="6" fill="#F8FAFC" stroke="#94A3B8" stroke-width="2"/><rect x="96" y="36" width="16" height="48" rx="4" fill="#E2E8F0" stroke="#94A3B8" stroke-width="2"/></svg>`,
+        'alarm-panel': `<svg ${c}><rect x="34" y="22" width="112" height="76" rx="10" fill="#1E293B"/><rect x="46" y="34" width="88" height="24" rx="4" fill="#0066FF"/><text x="90" y="50" text-anchor="middle" fill="#FFF" font-size="10" font-weight="700" font-family="Inter,sans-serif">ARMED OK</text></svg>`,
+        'intercom': `<svg ${c}><rect x="26" y="26" width="84" height="62" rx="6" fill="#0F172A"/><rect x="34" y="34" width="68" height="40" rx="2" fill="#0284C7"/><rect x="122" y="28" width="32" height="60" rx="6" fill="#334155"/></svg>`,
+        'rack': `<svg ${c}><rect x="48" y="16" width="84" height="88" rx="6" fill="#0F172A" stroke="#00C2FF" stroke-width="1.5"/><line x1="58" y1="42" x2="122" y2="42" stroke="#334155" stroke-width="2"/><line x1="58" y1="68" x2="122" y2="68" stroke="#334155" stroke-width="2"/></svg>`,
+        'hdd': `<svg ${c}><rect x="44" y="22" width="92" height="76" rx="8" fill="#334155"/><circle cx="90" cy="56" r="18" fill="#0F172A"/><circle cx="90" cy="56" r="5" fill="#00C2FF"/></svg>`,
+        'hdmi': `<svg ${c}><rect x="26" y="42" width="44" height="36" rx="6" fill="#DC2626"/><rect x="110" y="42" width="44" height="36" rx="6" fill="#DC2626"/><text x="90" y="34" text-anchor="middle" fill="#0F172A" font-size="11" font-weight="800" font-family="Inter,sans-serif">60M</text></svg>`,
+        'psu': `<svg ${c}><rect x="46" y="36" width="88" height="48" rx="8" fill="#0F172A"/><text x="80" y="65" text-anchor="middle" fill="#E2E8F0" font-size="12" font-weight="700" font-family="Inter,sans-serif">12V 2A</text></svg>`,
+        'bnc': `<svg ${c}><rect x="48" y="48" width="46" height="24" rx="4" fill="#94A3B8"/><rect x="94" y="44" width="38" height="32" rx="4" fill="#CBD5E1"/></svg>`,
+        'tube': `<svg ${c}><line x1="22" y1="44" x2="158" y2="44" stroke="#64748B" stroke-width="14" stroke-linecap="round"/><line x1="22" y1="74" x2="158" y2="74" stroke="#94A3B8" stroke-width="14" stroke-linecap="round"/></svg>`,
+        'pack-video': `<svg ${c}><rect x="24" y="54" width="80" height="30" rx="5" fill="#0F172A"/><path d="M98 34H142L152 44V64H98V34Z" fill="#F8FAFC" stroke="#64748B" stroke-width="2"/><text x="58" y="44" text-anchor="middle" fill="#0066FF" font-size="11" font-weight="800" font-family="Inter,sans-serif">PACK 4×3K</text></svg>`,
+        'pack-ajax': `<svg ${c}><rect x="36" y="28" width="54" height="58" rx="10" fill="#0F172A"/><text x="63" y="61" text-anchor="middle" fill="#FFF" font-size="11" font-weight="800" font-family="Inter,sans-serif">AJAX</text><rect x="104" y="80" width="34" height="16" rx="4" fill="#EF4444"/></svg>`
+      };
+      return map[type] || map['xvr'];
+    }
+
+    function renderMedia(item) {
+      if (item.image) {
+        const fb = getSvgMarkup(item.svgType).replace(/"/g, '&quot;');
+        return `<img src="${item.image}" alt="${item.name}" class="w-full h-full max-h-40 object-contain" onerror="this.outerHTML='${fb}'" />`;
+      }
+      return getSvgMarkup(item.svgType);
+    }
+
+    // =========================================================================
+    // RENDU DYNAMIQUE (COORDONNÉES, PACKS, CATALOGUE, PANIER)
+    // =========================================================================
+    function renderAll() {
+      applyCoordsToUI();
+      renderPacks();
+      renderProducts();
+      renderCart();
+      saveState();
+    }
+
+    function applyCoordsToUI() {
+      const s = state.settings;
+      const digits = cleanPhoneDigits(s.phone);
+      document.getElementById('top-address').textContent = s.address;
+      document.getElementById('top-phone').textContent = s.phone;
+      document.getElementById('top-phone-link').href = `tel:+${digits}`;
+      document.getElementById('top-email').textContent = s.email;
+      document.getElementById('top-email-link').href = `mailto:${s.email}`;
+      document.getElementById('top-hours').textContent = s.hours;
+      document.getElementById('top-mf').textContent = s.mf;
+
+      document.getElementById('brand-name-display').innerHTML = `<span class="text-brand-cyan">DAOUD</span> PRO-TECH`;
+      document.getElementById('brand-slogan-display').textContent = s.company.replace(/DAOUD PRO-TECH\s*/i, '') || 'Security Systems';
+      document.getElementById('hero-city').textContent = s.city;
+      document.getElementById('hero-slogan').textContent = s.slogan;
+      document.getElementById('hero-whatsapp-link').href = `https://wa.me/${digits}?text=${encodeURIComponent('Bonjour ' + s.company + ', je souhaite un devis.')}`;
+
+      document.getElementById('footer-company').textContent = s.company;
+      document.getElementById('footer-slogan').textContent = s.slogan;
+      document.getElementById('footer-mf').textContent = s.mf;
+      document.getElementById('footer-address').textContent = s.address;
+      document.getElementById('footer-phone').textContent = s.phone;
+      document.getElementById('footer-email').textContent = s.email;
+      document.getElementById('footer-hours').textContent = s.hours;
+      document.getElementById('footer-copyright').textContent = s.company;
+
+      const isTTC = s.priceMode === 'ttc';
+      document.getElementById('mode-ttc-label').className = isTTC ? 'text-brand-cyan' : 'text-slate-400';
+      document.getElementById('mode-ht-label').className = !isTTC ? 'text-brand-cyan' : 'text-slate-400';
+      document.getElementById('mode-dot').className = `inline-block h-3 w-3 transform rounded-full bg-brand-cyan transition ${isTTC ? 'translate-x-0.5' : 'translate-x-4'}`;
+      document.getElementById('price-mode-mobile-btn').textContent = isTTC ? 'TTC' : 'HT';
+      document.getElementById('active-mode-badge').textContent = isTTC ? `Prix Public TTC (TVA ${s.tvaPercent}%)` : 'Prix Installateur HT';
+
+      document.getElementById('stat-margin').textContent = `${s.marginPercent}%`;
+      document.getElementById('stat-tva').textContent = s.tvaPercent;
+      document.getElementById('stat-refs').textContent = state.products.filter(p => p.visible).length;
+
+      const totalPurchaseHT = state.products.reduce((acc, p) => acc + (p.purchaseHT * p.stock), 0);
+      const totalPurchaseTTC = totalPurchaseHT * (1 + s.tvaPercent / 100);
+      document.getElementById('stat-stock-ht').innerHTML = `${formatDT(totalPurchaseHT)} <span class="text-xs font-semibold text-slate-400">HT</span>`;
+      document.getElementById('stat-stock-ttc').textContent = `${formatDT(totalPurchaseTTC)} TTC`;
+      document.getElementById('top-stock-value').innerHTML = `<i class="fa-solid fa-boxes-stacked mr-1"></i> Stock : ${formatDT(totalPurchaseHT)} HT`;
+
+      const logged = Boolean(adminSession);
+      document.getElementById('admin-header-icon').className = logged ? 'fa-solid fa-unlock text-emerald-400' : 'fa-solid fa-lock';
+      document.getElementById('admin-header-label').textContent = logged ? 'Back-Office' : 'Admin Login';
+    }
+
+    function renderPacks() {
+      const grid = document.getElementById('packs-grid');
+      grid.innerHTML = PACKS.map(pack => {
+        const mainPrice = getDisplayPrice(pack.purchaseHT);
+        const subPrice = state.settings.priceMode === 'ttc' ? `${formatDT(getSaleHT(pack.purchaseHT))} HT` : `${formatDT(getSaleTTC(pack.purchaseHT))} TTC`;
+        return `
+          <div class="product-card bg-slate-900 border border-slate-800 hover:border-brand-cyan/60 rounded-2xl overflow-hidden flex flex-col transition shadow-lg">
+            <div onclick="openPreview('${pack.id}', true)" class="product-img-wrap h-44 flex items-center justify-center p-5 relative cursor-pointer">
+              <span class="absolute top-3 left-3 bg-brand-blue text-white text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full">${pack.badge}</span>
+              ${getSvgMarkup(pack.svgType)}
+            </div>
+            <div class="p-5 flex-1 flex flex-col justify-between gap-4">
+              <div>
+                <div class="text-[11px] font-mono text-brand-cyan mb-1">${pack.ref}</div>
+                <h3 class="font-bold text-white text-base leading-snug">${pack.name}</h3>
+                <p class="text-slate-400 text-xs mt-1.5 leading-relaxed">${pack.desc}</p>
+              </div>
+              <div class="flex items-end justify-between gap-3 pt-3 border-t border-slate-800">
+                <div>
+                  <div class="text-xl font-extrabold text-white">${formatDT(mainPrice)}</div>
+                  <div class="text-[11px] text-slate-400">${subPrice}</div>
+                </div>
+                <button onclick="addToCart('${pack.id}', true)" class="bg-gradient-to-r from-brand-blue to-cyan-500 hover:from-blue-500 hover:to-cyan-400 text-white text-xs font-bold px-4 py-2.5 rounded-xl transition shrink-0">
+                  <i class="fa-solid fa-cart-plus mr-1"></i> Ajouter
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderProducts() {
+      const q = state.search.trim().toLowerCase();
+      const filtered = state.products.filter(p => {
+        if (!p.visible) return false;
+        const matchCat = state.category === 'all' || p.category === state.category;
+        const matchQuery = !q || p.name.toLowerCase().includes(q) || p.ref.toLowerCase().includes(q) || p.supplier.toLowerCase().includes(q);
+        return matchCat && matchQuery;
+      });
+
+      document.getElementById('results-count').textContent = `${filtered.length} article(s)`;
+      const grid = document.getElementById('products-grid');
+      const empty = document.getElementById('empty-state');
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        empty.classList.remove('hidden');
+        return;
+      }
+      empty.classList.add('hidden');
+
+      grid.innerHTML = filtered.map(p => {
+        const mainPrice = getDisplayPrice(p.purchaseHT);
+        const subPrice = state.settings.priceMode === 'ttc' ? `${formatDT(getSaleHT(p.purchaseHT))} HT` : `${formatDT(getSaleTTC(p.purchaseHT))} TTC`;
+        const stockBadge = p.stock === 0
+          ? `<span class="absolute top-2.5 right-2.5 bg-red-600/90 text-white text-[10px] font-bold px-2 py-0.5 rounded-full">Rupture</span>`
+          : p.stock === 1
+            ? `<span class="absolute top-2.5 right-2.5 bg-amber-500 text-slate-950 text-[10px] font-extrabold px-2 py-0.5 rounded-full shadow">Dernière pièce !</span>`
+            : `<span class="absolute top-2.5 right-2.5 bg-emerald-600/90 text-white text-[10px] font-bold px-2 py-0.5 rounded-full">Stock : ${p.stock}</span>`;
+
+        return `
+          <div class="product-card bg-slate-900 border border-slate-800 hover:border-brand-cyan/50 rounded-2xl overflow-hidden flex flex-col transition">
+            <div onclick="openPreview('${p.id}', false)" class="product-img-wrap h-40 flex items-center justify-center p-4 relative cursor-pointer">
+              <span class="absolute top-2.5 left-2.5 bg-slate-900/85 text-slate-200 text-[10px] font-mono px-2 py-0.5 rounded-md">${p.ref}</span>
+              ${stockBadge}
+              ${renderMedia(p)}
+            </div>
+            <div class="p-4 flex-1 flex flex-col justify-between gap-3">
+              <div>
+                <div class="flex items-center justify-between text-[10px] uppercase tracking-wider text-slate-400 mb-1">
+                  <span>${p.category}</span>
+                  <span>${p.supplier}</span>
+                </div>
+                <h3 onclick="openPreview('${p.id}', false)" class="font-semibold text-white text-sm leading-snug hover:text-brand-cyan cursor-pointer transition line-clamp-2">${p.name}</h3>
+                <p class="text-slate-400 text-[11px] mt-1 line-clamp-2">${p.desc}</p>
+              </div>
+              <div class="flex items-end justify-between gap-2 pt-3 border-t border-slate-800/80">
+                <div>
+                  <div class="text-lg font-extrabold text-white">${formatDT(mainPrice)}</div>
+                  <div class="text-[10px] text-slate-400">${subPrice}</div>
+                </div>
+                <button onclick="addToCart('${p.id}', false)" ${p.stock === 0 ? 'disabled' : ''} class="${p.stock === 0 ? 'bg-slate-800 text-slate-500 cursor-not-allowed' : 'bg-brand-blue hover:bg-blue-500 text-white'} text-xs font-semibold px-3 py-2 rounded-xl transition shrink-0">
+                  <i class="fa-solid fa-cart-plus"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // =========================================================================
+    // FILTRES, PANIER & WHATSAPP
+    // =========================================================================
+    function togglePriceMode() {
+      state.settings.priceMode = state.settings.priceMode === 'ttc' ? 'ht' : 'ttc';
+      renderAll();
+    }
+    function setCategory(cat) {
+      state.category = cat;
+      document.querySelectorAll('.cat-btn').forEach(btn => {
+        btn.className = btn.dataset.cat === cat
+          ? 'cat-btn bg-brand-blue text-white px-3.5 py-1.5 rounded-xl text-xs font-semibold transition'
+          : 'cat-btn bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-300 px-3.5 py-1.5 rounded-xl text-xs font-semibold transition';
+      });
+      renderProducts();
+    }
+    function resetFilters() {
+      state.search = '';
+      document.getElementById('search-input').value = '';
+      document.getElementById('search-input-mobile').value = '';
+      setCategory('all');
+    }
+    document.getElementById('search-input').addEventListener('input', e => {
+      state.search = e.target.value;
+      document.getElementById('search-input-mobile').value = e.target.value;
+      renderProducts();
+    });
+    document.getElementById('search-input-mobile').addEventListener('input', e => {
+      state.search = e.target.value;
+      document.getElementById('search-input').value = e.target.value;
+      renderProducts();
+    });
+
+    function toggleCart(open) {
+      document.getElementById('cart-overlay').classList.toggle('hidden', !open);
+      document.getElementById('cart-drawer').classList.toggle('translate-x-full', !open);
+    }
+    function addToCart(id, isPack) {
+      const src = isPack ? PACKS.find(x => x.id === id) : state.products.find(x => x.id === id);
+      if (!src) return;
+      const existing = state.cart.find(c => c.id === id);
+      if (existing) {
+        if (!isPack && existing.qty >= src.stock) { showToast(`Stock maximal atteint (${src.stock})`); return; }
+        existing.qty += 1;
+      } else {
+        state.cart.push({ id: src.id, isPack, ref: src.ref, name: src.name, purchaseHT: src.purchaseHT, qty: 1 });
+      }
+      saveState(); renderCart(); showToast(`${src.name} ajouté au panier`);
+    }
+    function updateCartQty(id, delta) {
+      const idx = state.cart.findIndex(c => c.id === id);
+      if (idx === -1) return;
+      const item = state.cart[idx];
+      if (!item.isPack && delta > 0) {
+        const prod = state.products.find(p => p.id === id);
+        if (prod && item.qty + delta > prod.stock) { showToast(`Stock limité à ${prod.stock}`); return; }
+      }
+      item.qty += delta;
+      if (item.qty <= 0) state.cart.splice(idx, 1);
+      saveState(); renderCart();
+    }
+    function clearCart() { state.cart = []; saveState(); renderCart(); }
+
+    function renderCart() {
+      const badge = document.getElementById('cart-badge');
+      const container = document.getElementById('cart-items');
+      const form = document.getElementById('checkout-form');
+      badge.textContent = state.cart.reduce((s, i) => s + i.qty, 0);
+      if (state.cart.length === 0) {
+        container.innerHTML = `<div class="text-center py-10 text-slate-500"><i class="fa-solid fa-basket-shopping text-4xl mb-3 opacity-40"></i><p class="text-sm">Votre panier est vide.</p></div>`;
+        form.classList.add('hidden');
+        document.getElementById('cart-total-ht').textContent = '0,000 DT';
+        document.getElementById('cart-total-tva').textContent = '0,000 DT';
+        document.getElementById('cart-total-ttc').textContent = '0,000 DT';
+        document.getElementById('cart-tva-rate').textContent = state.settings.tvaPercent;
+        return;
+      }
+      form.classList.remove('hidden');
+      let sumHT = 0;
+      container.innerHTML = state.cart.map(item => {
+        sumHT += getSaleHT(item.purchaseHT) * item.qty;
+        return `
+          <div class="bg-slate-900 border border-slate-800 rounded-xl p-3 flex items-center justify-between gap-3">
+            <div class="min-w-0">
+              <div class="text-[10px] font-mono text-brand-cyan">${item.ref}</div>
+              <div class="text-xs font-semibold text-white truncate">${item.name}</div>
+              <div class="text-[11px] text-slate-400 mt-0.5">${formatDT(getDisplayPrice(item.purchaseHT))} / u</div>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button onclick="updateCartQty('${item.id}', -1)" class="w-6 h-6 rounded-lg bg-slate-800 hover:bg-slate-700 text-white text-xs">-</button>
+              <span class="w-6 text-center text-xs font-bold text-white">${item.qty}</span>
+              <button onclick="updateCartQty('${item.id}', 1)" class="w-6 h-6 rounded-lg bg-slate-800 hover:bg-slate-700 text-white text-xs">+</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+      const tvaVal = sumHT * (state.settings.tvaPercent / 100);
+      document.getElementById('cart-tva-rate').textContent = state.settings.tvaPercent;
+      document.getElementById('cart-total-ht').textContent = formatDT(sumHT);
+      document.getElementById('cart-total-tva').textContent = formatDT(tvaVal);
+      document.getElementById('cart-total-ttc').textContent = formatDT(sumHT + tvaVal);
+    }
+
+    function sendWhatsAppOrder() {
+      if (state.cart.length === 0) return showToast('Votre panier est vide');
+      const name = document.getElementById('cust-name').value.trim();
+      const phone = document.getElementById('cust-phone').value.trim();
+      if (!name || !phone) return showToast('Renseignez votre Nom/Société et Téléphone');
+      const city = document.getElementById('cust-city').value;
+      const delivery = document.getElementById('cust-delivery').value;
+      const install = document.getElementById('cust-install').checked;
+      let sumHT = 0;
+      const lines = state.cart.map(i => {
+        sumHT += getSaleHT(i.purchaseHT) * i.qty;
+        return `• ${i.qty}x ${i.name} (${i.ref}) : ${formatDT(getSaleTTC(i.purchaseHT) * i.qty)} TTC`;
+      }).join('\n');
+      const tvaVal = sumHT * (state.settings.tvaPercent / 100);
+      const msg = [
+        `*BON DE COMMANDE — ${state.settings.company}*`,
+        `Client : ${name} | Tél : ${phone}`,
+        `Ville : ${city} | ${delivery}`,
+        `Installation : ${install ? 'OUI (sur devis)' : 'Non'}`,
+        `--------------------------------`,
+        lines,
+        `--------------------------------`,
+        `Sous-total HT : ${formatDT(sumHT)}`,
+        `TVA (${state.settings.tvaPercent}%) : ${formatDT(tvaVal)}`,
+        `TOTAL TTC : ${formatDT(sumHT + tvaVal)}`
+      ].join('\n');
+      window.open(`https://wa.me/${cleanPhoneDigits(state.settings.phone)}?text=${encodeURIComponent(msg)}`, '_blank');
+    }
+
+    function openQuoteModal() {
+      const m = document.getElementById('quote-modal');
+      m.classList.remove('hidden'); m.classList.add('flex');
+    }
+    function closeQuoteModal() {
+      const m = document.getElementById('quote-modal');
+      m.classList.add('hidden'); m.classList.remove('flex');
+    }
+    function submitQuoteWhatsApp(e) {
+      e.preventDefault();
+      const msg = `*DEMANDE DE DEVIS — ${state.settings.company}*\nClient : ${document.getElementById('q-name').value}\nTél : ${document.getElementById('q-phone').value}\nProjet : ${document.getElementById('q-type').value}\nDétails : ${document.getElementById('q-notes').value || '-'}`;
+      window.open(`https://wa.me/${cleanPhoneDigits(state.settings.phone)}?text=${encodeURIComponent(msg)}`, '_blank');
+      closeQuoteModal();
+    }
+
+    function openPreview(id, isPack) {
+      const item = isPack ? PACKS.find(x => x.id === id) : state.products.find(x => x.id === id);
+      if (!item) return;
+      document.getElementById('preview-title').textContent = item.name;
+      document.getElementById('preview-ref').textContent = item.ref;
+      document.getElementById('preview-desc').textContent = item.desc;
+      document.getElementById('preview-media').innerHTML = renderMedia(item);
+      document.getElementById('preview-meta').innerHTML = isPack
+        ? `<div><i class="fa-solid fa-box text-brand-cyan mr-1.5"></i> Kit prêt à poser</div>`
+        : `<div><i class="fa-solid fa-truck-ramp-box text-brand-cyan mr-1.5"></i> Fournisseur : ${item.supplier}</div><div><i class="fa-solid fa-boxes-stacked text-emerald-400 mr-1.5"></i> Stock : ${item.stock}</div>`;
+      document.getElementById('preview-price-main').textContent = `${formatDT(getDisplayPrice(item.purchaseHT))} ${state.settings.priceMode.toUpperCase()}`;
+      document.getElementById('preview-price-sub').textContent = `HT : ${formatDT(getSaleHT(item.purchaseHT))} | TTC : ${formatDT(getSaleTTC(item.purchaseHT))}`;
+      document.getElementById('preview-add-btn').onclick = () => { addToCart(item.id, isPack); closePreview(); };
+      const m = document.getElementById('preview-modal');
+      m.classList.remove('hidden'); m.classList.add('flex');
+    }
+    function closePreview() {
+      const m = document.getElementById('preview-modal');
+      m.classList.add('hidden'); m.classList.remove('flex');
+    }
+
+    // =========================================================================
+    // LOGIN & BACK-OFFICE ADMINISTRATEUR
+    // =========================================================================
+    function handleAdminButtonClick() {
+      if (adminSession) {
+        openAdminModal();
+      } else {
+        openLoginModal();
+      }
+    }
+    function openLoginModal() {
+      document.getElementById('login-error').classList.add('hidden');
+      document.getElementById('login-password').value = '';
+      const m = document.getElementById('login-modal');
+      m.classList.remove('hidden'); m.classList.add('flex');
+    }
+    function closeLoginModal() {
+      const m = document.getElementById('login-modal');
+      m.classList.add('hidden'); m.classList.remove('flex');
+    }
+    function handleAdminLogin(e) {
+      e.preventDefault();
+      const email = document.getElementById('login-email').value.trim().toLowerCase();
+      const pass = document.getElementById('login-password').value;
+      const err = document.getElementById('login-error');
+      if (email === state.auth.email.toLowerCase() && simpleHash(pass) === state.auth.passwordHash) {
+        adminSession = { email: state.auth.email, loggedAt: Date.now() };
+        sessionStorage.setItem(SESSION_KEY, JSON.stringify(adminSession));
+        closeLoginModal();
+        applyCoordsToUI();
+        openAdminModal();
+        showToast('Connexion administrateur réussie');
+      } else {
+        err.textContent = 'Identifiants invalides. Vérifiez l’email et le mot de passe.';
+        err.classList.remove('hidden');
+      }
+    }
+    function logoutAdmin() {
+      adminSession = null;
+      sessionStorage.removeItem(SESSION_KEY);
+      closeAdminModal();
+      applyCoordsToUI();
+      showToast('Déconnexion effectuée');
+    }
+
+    function openAdminModal() {
+      if (!adminSession) return openLoginModal();
+      document.getElementById('admin-session-email').textContent = adminSession.email;
+      populateCoordsForm();
+      populateSecurityForm();
+      cancelArticleEdit();
+      renderAdminArticlesTable();
+      switchAdminTab('articles');
+      const m = document.getElementById('admin-modal');
+      m.classList.remove('hidden'); m.classList.add('flex');
+    }
+    function closeAdminModal() {
+      const m = document.getElementById('admin-modal');
+      m.classList.add('hidden'); m.classList.remove('flex');
+    }
+
+    function switchAdminTab(tab) {
+      ['articles', 'coords', 'security'].forEach(t => {
+        document.getElementById(`admin-panel-${t}`).classList.toggle('hidden', t !== tab);
+        const btn = document.getElementById(`tab-${t}`);
+        btn.className = t === tab
+          ? 'admin-tab px-4 py-2 rounded-t-xl text-xs font-bold bg-slate-950 text-brand-cyan border-t border-x border-slate-800'
+          : 'admin-tab px-4 py-2 rounded-t-xl text-xs font-semibold text-slate-400 hover:text-white';
+      });
+    }
+
+    // Photo Upload via FileReader
+    function handlePhotoUpload(e) {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      if (file.size > 900 * 1024) {
+        showToast('Photo > 900 Ko : préférez une image compressée pour localStorage');
+      }
+      const reader = new FileReader();
+      reader.onload = () => {
+        state.editorTempPhoto = reader.result;
+        document.getElementById('edit-image-url').value = '';
+        updateEditorPreview();
+      };
+      reader.readAsDataURL(file);
+    }
+    function clearEditorPhoto() {
+      state.editorTempPhoto = '';
+      document.getElementById('edit-image-url').value = '';
+      document.getElementById('edit-image-file').value = '';
+      updateEditorPreview();
+    }
+    function updateEditorPreview() {
+      const url = document.getElementById('edit-image-url').value.trim();
+      const svgType = document.getElementById('edit-svg').value;
+      const src = state.editorTempPhoto || url;
+      document.getElementById('edit-photo-preview').innerHTML = renderMedia({ image: src, svgType, name: 'Aperçu' });
+    }
+
+    function startEditArticle(id) {
+      const p = state.products.find(x => x.id === id);
+      if (!p) return;
+      document.getElementById('editor-heading').innerHTML = `<i class="fa-solid fa-pen-to-square text-amber-400 mr-1.5"></i> Modifier l'article : <span class="font-mono text-brand-cyan">${p.ref}</span>`;
+      document.getElementById('cancel-edit-btn').classList.remove('hidden');
+      document.getElementById('edit-id').value = p.id;
+      document.getElementById('edit-ref').value = p.ref;
+      document.getElementById('edit-name').value = p.name;
+      document.getElementById('edit-category').value = p.category;
+      document.getElementById('edit-purchase').value = p.purchaseHT.toFixed(3);
+      document.getElementById('edit-stock').value = p.stock;
+      document.getElementById('edit-supplier').value = p.supplier;
+      document.getElementById('edit-svg').value = p.svgType || 'xvr';
+      document.getElementById('edit-desc').value = p.desc || '';
+      if (p.image && p.image.startsWith('data:')) {
+        state.editorTempPhoto = p.image;
+        document.getElementById('edit-image-url').value = '';
+      } else {
+        state.editorTempPhoto = '';
+        document.getElementById('edit-image-url').value = p.image || '';
+      }
+      updateEditorPreview();
+    }
+
+    function cancelArticleEdit() {
+      document.getElementById('editor-heading').innerHTML = `<i class="fa-solid fa-plus-circle text-brand-cyan mr-1.5"></i> Ajouter un nouvel article`;
+      document.getElementById('cancel-edit-btn').classList.add('hidden');
+      document.getElementById('edit-id').value = '';
+      document.getElementById('edit-ref').value = '';
+      document.getElementById('edit-name').value = '';
+      document.getElementById('edit-purchase').value = '0.000';
+      document.getElementById('edit-stock').value = '1';
+      document.getElementById('edit-desc').value = '';
+      clearEditorPhoto();
+    }
+
+    function saveArticleForm(e) {
+      e.preventDefault();
+      const id = document.getElementById('edit-id').value;
+      const url = document.getElementById('edit-image-url').value.trim();
+      const data = {
+        id: id || 'p_' + Date.now(),
+        ref: document.getElementById('edit-ref').value.trim(),
+        name: document.getElementById('edit-name').value.trim(),
+        category: document.getElementById('edit-category').value,
+        purchaseHT: parseFloat(document.getElementById('edit-purchase').value) || 0,
+        stock: parseInt(document.getElementById('edit-stock').value, 10) || 0,
+        supplier: document.getElementById('edit-supplier').value.trim() || 'MSD',
+        svgType: document.getElementById('edit-svg').value,
+        image: state.editorTempPhoto || url || '',
+        desc: document.getElementById('edit-desc').value.trim(),
+        visible: true
+      };
+      if (id) {
+        const idx = state.products.findIndex(x => x.id === id);
+        if (idx !== -1) {
+          data.visible = state.products[idx].visible;
+          state.products[idx] = data;
+        }
+      } else {
+        state.products.unshift(data);
+      }
+      renderAll();
+      renderAdminArticlesTable();
+      cancelArticleEdit();
+      showToast('Article enregistré');
+    }
+
+    function toggleArticleVisibility(id, checked) {
+      const p = state.products.find(x => x.id === id);
+      if (!p) return;
+      p.visible = checked;
+      renderAll();
+      renderAdminArticlesTable();
+    }
+
+    function deleteArticle(id) {
+      state.products = state.products.filter(x => x.id !== id);
+      renderAll();
+      renderAdminArticlesTable();
+      showToast('Article supprimé');
+    }
+
+    function renderAdminArticlesTable() {
+      const tbody = document.getElementById('admin-articles-body');
+      tbody.innerHTML = state.products.map(p => `
+        <tr class="${p.visible ? '' : 'opacity-50'}">
+          <td class="p-2"><div class="product-img-wrap w-12 h-10 rounded-lg flex items-center justify-center p-0.5">${renderMedia(p)}</div></td>
+          <td class="p-2 font-mono text-brand-cyan whitespace-nowrap">${p.ref}</td>
+          <td class="p-2 text-white font-medium">${p.name}</td>
+          <td class="p-2 text-right text-slate-300 whitespace-nowrap">${formatDT(p.purchaseHT)}</td>
+          <td class="p-2 text-right text-emerald-400 font-bold whitespace-nowrap">${formatDT(getSaleTTC(p.purchaseHT))}</td>
+          <td class="p-2 text-center font-bold text-white">${p.stock}</td>
+          <td class="p-2 text-center"><input type="checkbox" ${p.visible ? 'checked' : ''} onchange="toggleArticleVisibility('${p.id}', this.checked)" class="accent-brand-cyan w-4 h-4 cursor-pointer" /></td>
+          <td class="p-2 text-center whitespace-nowrap">
+            <button onclick="startEditArticle('${p.id}')" class="text-amber-400 hover:text-amber-300 px-1.5" title="Modifier"><i class="fa-solid fa-pen"></i></button>
+            <button onclick="deleteArticle('${p.id}')" class="text-red-400 hover:text-red-300 px-1.5" title="Supprimer"><i class="fa-solid fa-trash"></i></button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function populateCoordsForm() {
+      const s = state.settings;
+      document.getElementById('coord-company').value = s.company;
+      document.getElementById('coord-slogan').value = s.slogan;
+      document.getElementById('coord-phone').value = s.phone;
+      document.getElementById('coord-email').value = s.email;
+      document.getElementById('coord-mf').value = s.mf;
+      document.getElementById('coord-city').value = s.city;
+      document.getElementById('coord-address').value = s.address;
+      document.getElementById('coord-hours').value = s.hours;
+      document.getElementById('coord-margin').value = s.marginPercent;
+      document.getElementById('coord-tva').value = s.tvaPercent;
+    }
+
+    function saveCoordsForm(e) {
+      e.preventDefault();
+      state.settings.company = document.getElementById('coord-company').value.trim() || DEFAULT_SETTINGS.company;
+      state.settings.slogan = document.getElementById('coord-slogan').value.trim() || DEFAULT_SETTINGS.slogan;
+      state.settings.phone = document.getElementById('coord-phone').value.trim() || DEFAULT_SETTINGS.phone;
+      state.settings.email = document.getElementById('coord-email').value.trim() || DEFAULT_SETTINGS.email;
+      state.settings.mf = document.getElementById('coord-mf').value.trim() || DEFAULT_SETTINGS.mf;
+      state.settings.city = document.getElementById('coord-city').value.trim() || DEFAULT_SETTINGS.city;
+      state.settings.address = document.getElementById('coord-address').value.trim() || DEFAULT_SETTINGS.address;
+      state.settings.hours = document.getElementById('coord-hours').value.trim() || DEFAULT_SETTINGS.hours;
+      state.settings.marginPercent = parseFloat(document.getElementById('coord-margin').value) || 0;
+      state.settings.tvaPercent = parseFloat(document.getElementById('coord-tva').value) || 0;
+      renderAll();
+      renderAdminArticlesTable();
+      showToast('Coordonnées et marges enregistrées');
+    }
+
+    function populateSecurityForm() {
+      document.getElementById('sec-email').value = state.auth.email;
+      document.getElementById('sec-password').value = '';
+    }
+
+    function saveCredentialsForm(e) {
+      e.preventDefault();
+      const email = document.getElementById('sec-email').value.trim().toLowerCase();
+      const pass = document.getElementById('sec-password').value;
+      state.auth = { email, passwordHash: simpleHash(pass) };
+      adminSession = { email, loggedAt: Date.now() };
+      sessionStorage.setItem(SESSION_KEY, JSON.stringify(adminSession));
+      document.getElementById('admin-session-email').textContent = email;
+      saveState();
+      showToast('Identifiants administrateur mis à jour');
+    }
+
+    // =========================================================================
+    // EXPORT / IMPORT JSON & CSV
+    // =========================================================================
+    function exportCSV() {
+      const headers = ['Réf', 'Désignation', 'Catégorie', 'Fournisseur', 'Qté', 'Prix Achat HT', 'Prix Vente HT', 'Prix Vente TTC'];
+      const rows = state.products.map(p => [
+        p.ref, `"${p.name.replace(/"/g, '""')}"`, p.category, p.supplier, p.stock,
+        p.purchaseHT.toFixed(3).replace('.', ','),
+        getSaleHT(p.purchaseHT).toFixed(3).replace('.', ','),
+        getSaleTTC(p.purchaseHT).toFixed(3).replace('.', ',')
+      ]);
+      downloadFile('\uFEFF' + [headers.join(';'), ...rows.map(r => r.join(';'))].join('\n'), 'catalogue_daoud_protech.csv', 'text/csv;charset=utf-8;');
+      showToast('Export CSV téléchargé');
+    }
+
+    function exportJSON() {
+      const payload = {
+        exportedAt: new Date().toISOString(),
+        settings: state.settings,
+        articles: state.products
+      };
+      downloadFile(JSON.stringify(payload, null, 2), 'backup_daoud_protech.json', 'application/json');
+      showToast('Backup JSON téléchargé');
+    }
+
+    function importJSON(e) {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(reader.result);
+          if (parsed.settings) state.settings = { ...DEFAULT_SETTINGS, ...parsed.settings };
+          if (Array.isArray(parsed.articles)) state.products = parsed.articles;
+          renderAll();
+          renderAdminArticlesTable();
+          populateCoordsForm();
+          showToast('Backup JSON importé');
+        } catch (err) {
+          showToast('Fichier JSON invalide');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function resetAllDefault() {
+      state.settings = { ...DEFAULT_SETTINGS };
+      state.products = JSON.parse(JSON.stringify(DEFAULT_PRODUCTS));
+      state.cart = [];
+      saveState();
+      renderAll();
+      renderAdminArticlesTable();
+      populateCoordsForm();
+      showToast('Stock et coordonnées réinitialisés');
+    }
+
+    function downloadFile(content, filename, mime) {
+      const blob = new Blob([content], { type: mime });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = filename;
+      document.body.appendChild(a); a.click();
+      document.body.removeChild(a); URL.revokeObjectURL(url);
+    }
+
+    let toastTimer;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = msg;
+      toast.classList.remove('opacity-0', 'pointer-events-none');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.add('opacity-0', 'pointer-events-none'), 2600);
+    }
+
+    loadState();
+    renderAll();
+  </script>
+</body>
+</html>
